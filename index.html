@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente ER - Oceano de Limpieza</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <h1>Agente ER</h1>
+    </header>
+
+    <button class="help-badge" type="button" aria-label="Ayuda">?</button>
+
+    <section class="toolbar" aria-label="Herramientas">
+      <div class="tool-group palette">
+        <div class="shape-card tool-icon" draggable="true" data-shape="circle" title="Arrastrar circulo">
+          <span class="icon-circle" aria-hidden="true"></span>
+        </div>
+        <div class="shape-card tool-icon" draggable="true" data-shape="rectangle" title="Arrastrar rectangulo">
+          <span class="icon-rect" aria-hidden="true"></span>
+        </div>
+        <button id="line-mode-btn" class="tool-icon" type="button" title="Activar modo dibujo">
+          <span class="icon-pencil" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="toolbar-label">Modo dibujo: <span id="draw-mode-state">ON/OFF</span></p>
+    </section>
+
+    <main class="stage-wrapper">
+      <canvas id="ocean-canvas" width="1680" height="980"></canvas>
+    </main>
+
+    <section class="status-panel">
+      <p class="status-title">Modo:</p>
+      <p class="status-value"><span id="agent-mode">Busqueda 8 celdas</span></p>
+      <p class="status-title">Objetos Act.:</p>
+      <p class="status-value"><span id="object-count">0</span></p>
+      <p class="status-title">Objeto:</p>
+      <p class="status-value"><span id="active-object">Ninguno</span></p>
+      <p class="status-title">Metricas:</p>
+      <p class="status-value metrics-line"><span id="metrics">Sin inspeccion</span></p>
+    </section>
+
+    <section class="control-panel">
+      <button id="toggle-agent-btn" class="control-button" type="button" aria-label="Pausar o reanudar agente">II</button>
+      <button id="reset-btn" class="control-button" type="button" aria-label="Reiniciar escena">C</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
